@@ -77,16 +77,18 @@ public class EmployeeService {
          department.setNumberOfStaff(department.getNumberOfStaff()+1);
          departmentRepo.save(department);
 
-        EmailDetails emailDetails = new EmailDetails();
-        emailDetails.setRecipient(employee.getEmail());
-        emailDetails.setSubject("EMPLOYEE CREATION");
-        emailDetails.setMessageBody("Welcome To Walepython coding company"+"\n"
-                +"Employee Name:" + employee.getFirstName() + "\n"
-                + "Your Staff ID:" + "soft" + 2026 + employee.getId() + "\n"
-                + "Your Salary:" + employee.getSalary() + "\n");
-        emailService.sendMail(emailDetails);
-
-
+        try {
+            EmailDetails emailDetails = new EmailDetails();
+            emailDetails.setRecipient(employee.getEmail());
+            emailDetails.setSubject("EMPLOYEE CREATION");
+            emailDetails.setMessageBody("Welcome To Walepython coding company" + "\n"
+                    + "Employee Name:" + employee.getFirstName() + "\n"
+                    + "Your Staff ID:" + "soft" + 2026 + employee.getId() + "\n"
+                    + "Your Salary:" + employee.getSalary() + "\n");
+            emailService.sendMail(emailDetails);
+        } catch (Exception e) {
+            System.out.println("⚠️ Email failed to send, continuing anyway: " + e.getMessage());
+        }
 
         return new ResponseEntity<>(employee, HttpStatus.CREATED);
     }
