@@ -16,7 +16,7 @@ import java.util.List;
 @RestController
 @RequestMapping("api/")
 @Tag(name="Employee Management Apis")
-@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173"})
+//@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173", "https://employee-java-frontend.vercel.app"})
 public class EmployeeController {
 
     @Autowired

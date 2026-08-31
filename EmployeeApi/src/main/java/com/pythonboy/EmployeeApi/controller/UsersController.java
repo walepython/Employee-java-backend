@@ -11,7 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("user/")
-@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173"})
+//@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173", "https://employee-java-frontend.vercel.app"})
 public class UsersController {
 
      @Autowired
